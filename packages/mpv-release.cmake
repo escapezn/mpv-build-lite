@@ -37,6 +37,7 @@ ExternalProject_Add(mpv-release
         vapoursynth
     URL ${LINK}
     SOURCE_DIR ${SOURCE_LOCATION}
+    PATCH_COMMAND patch -p1 -i ${CMAKE_CURRENT_SOURCE_DIR}/mpv-0001-revert-exe-dir-portable.patch
     CONFIGURE_COMMAND ${EXEC} CONF=1 meson setup <BINARY_DIR> <SOURCE_DIR>
         --prefix=${MINGW_INSTALL_PREFIX}
         --libdir=${MINGW_INSTALL_PREFIX}/lib
